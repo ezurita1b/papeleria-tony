@@ -1,7 +1,7 @@
 package com.papeleriatony.papeleriatony.api.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.papeleriatony.papeleriatony.api.service.PedidoService;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/api/pedidos")
 public class PedidoController {
 
@@ -16,25 +17,15 @@ public class PedidoController {
     private PedidoService service;
 
     @PostMapping("/comprar")
-    public ResponseEntity<String> comprar() {
+    public String comprar() {
 
-        try {
+        service.comprarProducto(
+                1,
+                5
+        );
 
-            service.comprarProducto(
-                    1,
-                    5
-            );
-
-            return ResponseEntity.ok(
-                    "Compra realizada correctamente"
-            );
-
-        } catch (RuntimeException e) {
-
-            return ResponseEntity.badRequest()
-                    .body(e.getMessage());
-
-        }
+        return "Compra realizada correctamente";
 
     }
-}   
+
+}
