@@ -14,10 +14,26 @@ public class PedidoListadoService {
     @Autowired
     private PedidoListadoRepository repository;
 
-    public List<Map<String,Object>> listar() {
+    public List<Map<String, Object>> listarTodos() {
 
-        return repository.listar();
-
+        return repository.listarTodos();
     }
 
+    public List<Map<String, Object>> listarPorUsuario(
+            Integer idUsuario) {
+
+        return repository.listarPorUsuario(
+                idUsuario
+        );
+    }
+
+    public List<Map<String, Object>> listarDetalles(
+            Integer idPedido,
+            Integer idUsuario) {
+
+        return repository.listarDetalles(
+                idPedido,
+                idUsuario
+        );
+    }
 }
