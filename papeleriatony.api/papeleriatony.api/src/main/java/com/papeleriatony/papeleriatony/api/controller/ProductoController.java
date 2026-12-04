@@ -1,9 +1,12 @@
 package com.papeleriatony.papeleriatony.api.controller;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.papeleriatony.papeleriatony.api.model.Producto;
 import com.papeleriatony.papeleriatony.api.service.ProductoService;
-import org.springframework.web.bind.annotation.CrossOrigin;
+
 @RestController
 @CrossOrigin(origins = "*")
 @RequestMapping("/api/productos")
@@ -24,55 +27,160 @@ public class ProductoController {
     @Autowired
     private ProductoService service;
 
-    // LISTAR
     @GetMapping
     public List<Map<String, Object>> listar() {
 
         return service.listar();
-
     }
 
-    // BUSCAR POR ID
     @GetMapping("/{id}")
-    public Map<String, Object> buscarPorId(
+    public ResponseEntity<?> buscarPorId(
             @PathVariable Integer id) {
 
-        return service.buscarPorId(id);
+        try {
 
+            return ResponseEntity.ok(
+                    service.buscarPorId(id)
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
     }
 
-    // INSERTAR
     @PostMapping
-    public String guardar(
+    public ResponseEntity<Map<String, Object>> guardar(
             @RequestBody Producto producto) {
 
-        service.guardar(producto);
+        try {
 
-        return "Producto registrado correctamente";
+            service.guardar(
+                    producto
+            );
 
+            return ResponseEntity.ok(
+                    crearMensaje(
+                            "Producto registrado correctamente"
+                    )
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
     }
 
-    // ACTUALIZAR
     @PutMapping("/{id}")
-    public String actualizar(
+    public ResponseEntity<Map<String, Object>> actualizar(
             @PathVariable Integer id,
             @RequestBody Producto producto) {
 
-        service.actualizar(id, producto);
+        try {
 
-        return "Producto actualizado correctamente";
+            service.actualizar(
+                    id,
+                    producto
+            );
 
+            return ResponseEntity.ok(
+                    crearMensaje(
+                            "Producto actualizado correctamente"
+                    )
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
     }
 
-    // ELIMINAR
+    /*
+     * DELETE realiza una desactivación lógica.
+     * No elimina físicamente el producto para no
+     * romper pedidos históricos.
+     */
     @DeleteMapping("/{id}")
-    public String eliminar(
+    public ResponseEntity<Map<String, Object>> desactivar(
             @PathVariable Integer id) {
 
-        service.eliminar(id);
+        try {
 
-        return "Producto eliminado correctamente";
+            service.desactivar(id);
 
+            return ResponseEntity.ok(
+                    crearMensaje(
+                            "Producto desactivado correctamente"
+                    )
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
     }
 
+    @PutMapping("/{id}/activar")
+    public ResponseEntity<Map<String, Object>> activar(
+            @PathVariable Integer id) {
+
+        try {
+
+            service.activar(id);
+
+            return ResponseEntity.ok(
+                    crearMensaje(
+                            "Producto activado correctamente"
+                    )
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
+    }
+
+    private Map<String, Object> crearMensaje(
+            String mensaje) {
+
+        Map<String, Object> respuesta =
+                new LinkedHashMap<>();
+
+        respuesta.put(
+                "mensaje",
+                mensaje
+        );
+
+        return respuesta;
+    }
 }

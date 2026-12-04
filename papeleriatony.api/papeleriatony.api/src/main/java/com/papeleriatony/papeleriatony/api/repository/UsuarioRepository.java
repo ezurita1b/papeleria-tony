@@ -13,27 +13,32 @@ public class UsuarioRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+   
     public List<Map<String,Object>> listar() {
 
-        String sql = """
+    String sql = """
 
-            SELECT
-                u.id_usuario,
-                u.nombre,
-                u.apellido_paterno,
-                u.apellido_materno,
-                u.correo,
-                r.nombre AS rol,
-                u.estado
-            FROM usuario u
-            INNER JOIN rol r
-                ON u.id_rol = r.id_rol
-            ORDER BY u.id_usuario
+        SELECT
+            u.id_usuario,
+            u.id_rol,
+            u.nombre,
+            u.apellido_paterno,
+            u.apellido_materno,
+            u.correo,
+            u.telefono,
+            u.fecha_registro,
+            u.estado,
+            r.nombre AS rol
+        FROM usuario u
+        INNER JOIN rol r
+            ON r.id_rol = u.id_rol
+        ORDER BY u.id_usuario
 
-        """;
+    """;
 
-        return jdbcTemplate.queryForList(sql);
-
-    }
+    return jdbcTemplate.queryForList(
+            sql
+    );
+}
 
 }
