@@ -1,5 +1,6 @@
 package com.papeleriatony.papeleriatony.api.controller;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,14 +27,14 @@ public class PedidoController {
     @Autowired
     private PedidoListadoService listadoService;
 
-    // TODOS LOS PEDIDOS PARA ADMINISTRADOR
+    // LISTADO COMPLETO PARA ADMINISTRADOR
     @GetMapping
     public List<Map<String, Object>> listarTodos() {
 
         return listadoService.listarTodos();
     }
 
-    // SOLO LOS PEDIDOS DEL CLIENTE
+    // PEDIDOS DE UN CLIENTE
     @GetMapping("/usuario/{idUsuario}")
     public List<Map<String, Object>> listarPorUsuario(
             @PathVariable Integer idUsuario) {
@@ -43,21 +44,46 @@ public class PedidoController {
         );
     }
 
-    // DETALLE DEL PEDIDO, VALIDANDO QUE PERTENEZCA AL CLIENTE
+    // DETALLE COMPLETO PARA ADMINISTRADOR
+    @GetMapping("/{idPedido}/detalle")
+    public ResponseEntity<Map<String, Object>> detalleAdmin(
+            @PathVariable Integer idPedido) {
+
+        try {
+
+            return ResponseEntity.ok(
+                    listadoService.obtenerDetalleCompleto(
+                            idPedido
+                    )
+            );
+
+        } catch (RuntimeException e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
+        }
+    }
+
+    // DETALLES DE UN PEDIDO DEL CLIENTE
     @GetMapping("/{idPedido}/usuario/{idUsuario}/detalles")
-    public List<Map<String, Object>> listarDetalles(
+    public List<Map<String, Object>> detallesCliente(
             @PathVariable Integer idPedido,
             @PathVariable Integer idUsuario) {
 
-        return listadoService.listarDetalles(
+        return listadoService.listarDetallesCliente(
                 idPedido,
                 idUsuario
         );
     }
 
-    // PRUEBA DE CONCURRENCIA QUE YA TENÍAS
+    // PRUEBA DE CONCURRENCIA EXISTENTE
     @PostMapping("/comprar")
-    public ResponseEntity<String> comprarPrueba() {
+    public ResponseEntity<Map<String, Object>> comprarPrueba() {
 
         try {
 
@@ -67,14 +93,34 @@ public class PedidoController {
             );
 
             return ResponseEntity.ok(
-                    "Compra de prueba realizada"
+                    crearMensaje(
+                            "Compra de prueba realizada correctamente"
+                    )
             );
 
         } catch (RuntimeException e) {
 
             return ResponseEntity
                     .badRequest()
-                    .body(e.getMessage());
+                    .body(
+                            crearMensaje(
+                                    e.getMessage()
+                            )
+                    );
         }
+    }
+
+    private Map<String, Object> crearMensaje(
+            String mensaje) {
+
+        Map<String, Object> respuesta =
+                new LinkedHashMap<>();
+
+        respuesta.put(
+                "mensaje",
+                mensaje
+        );
+
+        return respuesta;
     }
 }
