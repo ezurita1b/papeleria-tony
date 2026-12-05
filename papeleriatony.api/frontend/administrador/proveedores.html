@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Proveedores - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .tabla-proveedores {
+            min-width: 1050px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
+
+                ⚙️ Administrador
+
+            </a>
+
+            <a
+                href="dashboard.html"
+                class="btn btn-warning">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container-fluid px-4 my-5">
+
+        <div
+            class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+            <div>
+
+                <h2 class="mb-1">
+                    🏢 Gestión de proveedores
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Proveedores registrados en PostgreSQL.
+
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="btnNuevoProveedor"
+                class="btn btn-success">
+
+                + Nuevo proveedor
+
+            </button>
+
+        </div>
+
+        <div
+            id="mensajeProveedores"
+            class="alert d-none"
+            role="alert">
+        </div>
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                <div
+                    class="d-flex justify-content-between align-items-center">
+
+                    <span>
+                        Proveedores registrados
+                    </span>
+
+                    <span
+                        id="totalProveedores"
+                        class="badge bg-warning text-dark">
+
+                        0 proveedores
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div
+                    id="cargandoProveedores"
+                    class="text-center py-4 d-none">
+
+                    <div
+                        class="spinner-border text-primary"
+                        role="status">
+                    </div>
+
+                    <p class="mt-2 mb-0">
+                        Cargando proveedores...
+                    </p>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-hover align-middle tabla-proveedores">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Empresa</th>
+                                <th>Contacto</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-proveedores">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <div
+        class="modal fade"
+        id="modalProveedor"
+        tabindex="-1"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <form id="formProveedor">
+
+                    <div class="modal-header">
+
+                        <h5
+                            id="tituloModalProveedor"
+                            class="modal-title">
+
+                            Nuevo proveedor
+
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input
+                            type="hidden"
+                            id="idProveedor">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label
+                                    for="nombreEmpresa"
+                                    class="form-label">
+
+                                    Nombre de la empresa
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nombreEmpresa"
+                                    class="form-control"
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label
+                                    for="contacto"
+                                    class="form-label">
+
+                                    Persona de contacto
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contacto"
+                                    class="form-control"
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label
+                                    for="telefono"
+                                    class="form-label">
+
+                                    Teléfono
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="telefono"
+                                    class="form-control"
+                                    maxlength="30"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label
+                                    for="correo"
+                                    class="form-label">
+
+                                    Correo
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    class="form-control"
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label
+                                    for="direccion"
+                                    class="form-label">
+
+                                    Dirección
+
+                                </label>
+
+                                <textarea
+                                    id="direccion"
+                                    class="form-control"
+                                    rows="3"
+                                    maxlength="255"
+                                    required>
+                                </textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                            Cancelar
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="btnGuardarProveedor"
+                            class="btn btn-primary">
+
+                            Guardar proveedor
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <script src="../js/proveedores-admin.js"></script>
+
+</body>
+
+</html>

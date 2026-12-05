@@ -1,118 +1,906 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Administrador</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Dashboard Administrador - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .dashboard-card {
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .seccion-titulo {
+            border-left: 5px solid #0d6efd;
+            padding-left: 12px;
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
+    <!-- NAVBAR -->
 
-        <span class="navbar-brand">
-            ⚙️ Panel Administrador
-        </span>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
 
-        <a href="../index.html" class="btn btn-warning">
-            Ir a la tienda
-        </a>
+        <div class="container">
 
-    </div>
-</nav>
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
 
-<div class="container my-5">
+                📚 Papelería Tony
 
-    <h2 class="mb-4">
-        Dashboard
-    </h2>
+            </a>
 
-    <div class="row g-4">
+            <div class="d-flex align-items-center">
 
-        <div class="col-md-3">
-            <div class="card bg-primary text-white shadow">
-                <div class="card-body text-center">
-                    <h5>Usuarios</h5>
-                    <h2>120</h2>
-                </div>
+                <span
+                    id="usuarioLogueado"
+                    class="text-white me-3">
+
+                    Administrador
+
+                </span>
+
+                <button
+                    type="button"
+                    id="btnCerrarSesion"
+                    class="btn btn-warning">
+
+                    Cerrar sesión
+
+                </button>
+
             </div>
+
         </div>
 
-        <div class="col-md-3">
-            <div class="card bg-success text-white shadow">
-                <div class="card-body text-center">
-                    <h5>Productos</h5>
-                    <h2>350</h2>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="container my-5">
+
+        <div class="mb-5">
+
+            <h1 class="fw-bold">
+
+                Panel de Administración
+
+            </h1>
+
+            <p class="text-muted">
+
+                Administración de la tienda, reportes y demostración
+                de funcionalidades avanzadas de PostgreSQL.
+
+            </p>
+
+        </div>
+
+        <!-- GESTIÓN PRINCIPAL -->
+
+        <h3 class="seccion-titulo mb-4">
+
+            Gestión principal
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- PRODUCTOS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-primary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📦</h2>
+
+                        <h5>
+                            Productos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar y gestionar el inventario.
+
+                        </p>
+
+                        <a
+                            href="productos.html"
+                            class="btn btn-primary">
+
+                            Administrar
+
+                        </a>
+
+                    </div>
+
                 </div>
-            </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card bg-warning shadow">
-                <div class="card-body text-center">
-                    <h5>Pedidos</h5>
-                    <h2>40</h2>
+            </div>
+
+            <!-- CATEGORÍAS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-info h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📚</h2>
+
+                        <h5>
+                            Categorías
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar las categorías de productos.
+
+                        </p>
+
+                        <a
+                            href="categorias.html"
+                            class="btn btn-info">
+
+                            Administrar
+
+                        </a>
+
+                    </div>
+
                 </div>
-            </div>
-        </div>
 
-        <div class="col-md-3">
-            <div class="card bg-danger text-white shadow">
-                <div class="card-body text-center">
-                    <h5>Ventas</h5>
-                    <h2>$52,000</h2>
+            </div>
+
+            <!-- PROVEEDORES -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-secondary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🏢</h2>
+
+                        <h5>
+                            Proveedores
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar los proveedores registrados.
+
+                        </p>
+
+                        <a
+                            href="proveedores.html"
+                            class="btn btn-secondary">
+
+                            Administrar
+
+                        </a>
+
+                    </div>
+
                 </div>
+
             </div>
+
+            <!-- USUARIOS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-success h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>👥</h2>
+
+                        <h5>
+                            Usuarios
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar usuarios y roles.
+
+                        </p>
+
+                        <a
+                            href="usuarios.html"
+                            class="btn btn-success">
+
+                            Administrar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PEDIDOS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-warning h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📑</h2>
+
+                        <h5>
+                            Pedidos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar todos los pedidos realizados.
+
+                        </p>
+
+                        <a
+                            href="pedidos.html"
+                            class="btn btn-warning">
+
+                            Ver pedidos
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ENVÍOS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-dark h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🚚</h2>
+
+                        <h5>
+                            Envíos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultar los envíos registrados.
+
+                        </p>
+
+                        <a
+                            href="envios.html"
+                            class="btn btn-dark">
+
+                            Ver envíos
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TIENDA -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div
+                    class="card dashboard-card shadow border-primary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🛒</h2>
+
+                        <h5>
+                            Vista de tienda
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Abrir el catálogo de productos.
+
+                        </p>
+
+                        <a
+                            href="../catalogo.html"
+                            class="btn btn-primary">
+
+                            Ir al catálogo
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-    </div>
+        <!-- TRIGGERS -->
 
-    <hr class="my-5">
+        <h3 class="seccion-titulo mb-4">
 
-    <div class="row g-4">
+            Triggers y auditoría
 
-        <div class="col-md-4">
-            <a href="productos.html" class="btn btn-primary w-100 p-4">
-                📦 Administración de Productos
-            </a>
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- AUDITORÍA PRODUCTOS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-primary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📋</h2>
+
+                        <h5>
+                            Auditoría de productos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Cambios de precio y stock registrados
+                            automáticamente por un trigger.
+
+                        </p>
+
+                        <a
+                            href="auditoria-productos.html"
+                            class="btn btn-primary">
+
+                            Abrir auditoría
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BITÁCORA PEDIDOS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-success h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📝</h2>
+
+                        <h5>
+                            Bitácora de pedidos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Historial automático de cambios de estado.
+
+                        </p>
+
+                        <a
+                            href="bitacora-pedidos.html"
+                            class="btn btn-success">
+
+                            Abrir bitácora
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- STOCK BAJO -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-danger h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>📉</h2>
+
+                        <h5>
+                            Stock bajo
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consulta mediante la función
+                            fn_stock_bajo().
+
+                        </p>
+
+                        <a
+                            href="stock-bajo.html"
+                            class="btn btn-danger">
+
+                            Consultar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <a href="categorias.html" class="btn btn-success w-100 p-4">
-                📚 Categorías
-            </a>
+        <!-- FUNCIONES -->
+
+        <h3 class="seccion-titulo mb-4">
+
+            Funciones SQL y reportes
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- MÁS VENDIDOS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-warning h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🏆</h2>
+
+                        <h5>
+                            Productos más vendidos
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Ranking calculado directamente en PostgreSQL.
+
+                        </p>
+
+                        <a
+                            href="productos-mas-vendidos.html"
+                            class="btn btn-warning">
+
+                            Consultar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- VENTAS POR FECHA -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-success h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>💵</h2>
+
+                        <h5>
+                            Ventas por fecha
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Calcular las ventas dentro de un rango.
+
+                        </p>
+
+                        <a
+                            href="ventas-fecha.html"
+                            class="btn btn-success">
+
+                            Consultar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TOTAL PEDIDO -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-info h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🧾</h2>
+
+                        <h5>
+                            Total de pedido
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Calcular el total mediante
+                            fn_total_pedido().
+
+                        </p>
+
+                        <a
+                            href="total-pedido.html"
+                            class="btn btn-info">
+
+                            Consultar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <a href="proveedores.html" class="btn btn-secondary w-100 p-4">
-                🚚 Proveedores
-            </a>
+        <!-- PROCEDIMIENTOS -->
+
+        <h3 class="seccion-titulo mb-4">
+
+            Procedimientos almacenados
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- ACTUALIZAR PRECIOS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-primary h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>💲</h2>
+
+                        <h5>
+                            Actualizar precios
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Modificar precios por categoría mediante
+                            un procedimiento almacenado.
+
+                        </p>
+
+                        <a
+                            href="actualizar-precios.html"
+                            class="btn btn-primary">
+
+                            Ejecutar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ACTUALIZAR ESTADO -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-success h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🔄</h2>
+
+                        <h5>
+                            Actualizar pedido
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Cambiar el estado de un pedido y activar
+                            su bitácora.
+
+                        </p>
+
+                        <a
+                            href="actualizar-estado.html"
+                            class="btn btn-success">
+
+                            Ejecutar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GENERAR ENVÍO -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div
+                    class="card dashboard-card shadow border-warning h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🚚</h2>
+
+                        <h5>
+                            Generar envío
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Crear un envío mediante el procedimiento
+                            almacenado correspondiente.
+
+                        </p>
+
+                        <a
+                            href="generar-envio.html"
+                            class="btn btn-warning">
+
+                            Ejecutar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <a href="usuarios.html" class="btn btn-warning w-100 p-4">
-                👥 Usuarios
-            </a>
+        <!-- OPERADORES DE CONJUNTOS -->
+
+        <h3 class="seccion-titulo mb-4">
+
+            Operadores de conjuntos
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-6">
+
+                <div
+                    class="card dashboard-card shadow border-info h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2>🔀</h2>
+
+                        <h5>
+                            UNION, INTERSECT y EXCEPT
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Consultas aplicadas a usuarios, carritos
+                            y pedidos almacenados en PostgreSQL.
+
+                        </p>
+
+                        <a
+                            href="operaciones-conjuntos.html"
+                            class="btn btn-info">
+
+                            Abrir consultas
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <a href="pedidos.html" class="btn btn-info w-100 p-4">
-                📋 Pedidos
-            </a>
+        <!-- INFORMACIÓN DE SESIÓN -->
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                Información de sesión
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+
+                    <strong>
+                        Usuario:
+                    </strong>
+
+                    <span id="nombreUsuario"></span>
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Correo:
+                    </strong>
+
+                    <span id="correoUsuario"></span>
+
+                </p>
+
+                <p class="mb-0">
+
+                    <strong>
+                        Rol:
+                    </strong>
+
+                    <span
+                        id="rolUsuario"
+                        class="badge bg-primary">
+                    </span>
+
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <a href="envios.html" class="btn btn-dark w-100 p-4">
-                🚛 Envíos
-            </a>
-        </div>
+    </main>
 
-    </div>
+    <!-- BOOTSTRAP -->
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PROTECCIÓN ADMINISTRADOR -->
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <!-- SESIÓN DEL DASHBOARD -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                const sesionDashboard =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "usuario"
+                        )
+                    );
+
+                if (!sesionDashboard) {
+
+                    window.location.href =
+                        "../login.html";
+
+                    return;
+                }
+
+                document.getElementById(
+                    "usuarioLogueado"
+                ).innerText =
+                    sesionDashboard.nombre;
+
+                document.getElementById(
+                    "nombreUsuario"
+                ).innerText =
+                    sesionDashboard.nombre;
+
+                document.getElementById(
+                    "correoUsuario"
+                ).innerText =
+                    sesionDashboard.correo;
+
+                document.getElementById(
+                    "rolUsuario"
+                ).innerText =
+                    sesionDashboard.rol;
+
+                document.getElementById(
+                    "btnCerrarSesion"
+                ).addEventListener(
+                    "click",
+                    cerrarSesion
+                );
+            }
+        );
+
+        function cerrarSesion() {
+
+            localStorage.removeItem(
+                "usuario"
+            );
+
+            localStorage.removeItem(
+                "carrito"
+            );
+
+            localStorage.removeItem(
+                "ultimoTicket"
+            );
+
+            window.location.href =
+                "../login.html";
+        }
+
+    </script>
 
 </body>
+
 </html>

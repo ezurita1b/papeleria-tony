@@ -1,158 +1,415 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Envíos</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Consulta de envíos - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .tabla-envios {
+            min-width: 1200px;
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
+    <!-- NAVEGACIÓN -->
 
-    <div class="container">
+    <nav class="navbar navbar-dark bg-dark">
 
-        <a class="navbar-brand" href="dashboard.html">
-            ⚙️ Administrador
-        </a>
+        <div class="container">
 
-        <a href="dashboard.html" class="btn btn-warning">
-            Dashboard
-        </a>
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
 
-    </div>
+                ⚙️ Administrador
 
-</nav>
+            </a>
 
-<div class="container my-5">
+            <div class="d-flex gap-2">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+                <a
+                    href="actualizar-estado.html"
+                    class="btn btn-outline-light">
 
-        <h2>🚚 Gestión de Envíos</h2>
+                    Actualizar pedido
 
-        <button class="btn btn-success">
-            Nuevo Envío
-        </button>
+                </a>
 
-    </div>
+                <a
+                    href="dashboard.html"
+                    class="btn btn-warning">
 
-    <div class="card shadow">
+                    Dashboard
 
-        <div class="card-body">
+                </a>
 
-            <div class="table-responsive">
+            </div>
 
-                <table class="table table-hover">
+        </div>
 
-                    <thead class="table-dark">
+    </nav>
 
-                        <tr>
-                            <th>ID Envío</th>
-                            <th>Pedido</th>
-                            <th>Cliente</th>
-                            <th>Paquetería</th>
-                            <th>Guía</th>
-                            <th>Fecha Envío</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
+    <!-- CONTENIDO -->
 
-                    </thead>
+    <main class="container-fluid px-4 my-5">
 
-                    <tbody>
+        <div
+            class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
-                        <tr>
+            <div>
 
-                            <td>1</td>
-                            <td>#1001</td>
-                            <td>Juan Pérez</td>
-                            <td>DHL</td>
-                            <td>DH123456789MX</td>
-                            <td>17/11/2026</td>
+                <h2 class="mb-1">
+                    🚚 Consulta de envíos
+                </h2>
 
-                            <td>
-                                <span class="badge bg-info">
-                                    En Camino
-                                </span>
-                            </td>
+                <p class="text-muted mb-0">
 
-                            <td>
+                    Envíos generados por las compras y actualizados
+                    mediante los estados del pedido.
 
-                                <button class="btn btn-primary btn-sm">
-                                    Ver
-                                </button>
+                </p>
 
-                                <button class="btn btn-success btn-sm">
-                                    Actualizar
-                                </button>
+            </div>
 
-                            </td>
+            <button
+                type="button"
+                id="btnActualizarEnvios"
+                class="btn btn-primary">
 
-                        </tr>
+                🔄 Actualizar lista
 
-                        <tr>
+            </button>
 
-                            <td>2</td>
-                            <td>#1002</td>
-                            <td>María López</td>
-                            <td>FedEx</td>
-                            <td>FX987654321MX</td>
-                            <td>15/11/2026</td>
+        </div>
 
-                            <td>
-                                <span class="badge bg-success">
-                                    Entregado
-                                </span>
-                            </td>
+        <!-- MENSAJE -->
 
-                            <td>
+        <div
+            id="mensajeEnvios"
+            class="alert d-none"
+            role="alert">
+        </div>
 
-                                <button class="btn btn-primary btn-sm">
-                                    Ver
-                                </button>
+        <!-- TABLA -->
 
-                                <button class="btn btn-success btn-sm">
-                                    Actualizar
-                                </button>
+        <div class="card shadow">
 
-                            </td>
+            <div class="card-header bg-dark text-white">
 
-                        </tr>
+                <div
+                    class="d-flex justify-content-between align-items-center">
 
-                        <tr>
+                    <span>
+                        Envíos registrados
+                    </span>
 
-                            <td>3</td>
-                            <td>#1003</td>
-                            <td>Carlos Ruiz</td>
-                            <td>Estafeta</td>
-                            <td>ES456123789MX</td>
-                            <td>14/11/2026</td>
+                    <span
+                        id="totalEnvios"
+                        class="badge bg-warning text-dark">
 
-                            <td>
-                                <span class="badge bg-warning text-dark">
-                                    Pendiente
-                                </span>
-                            </td>
+                        0 envíos
 
-                            <td>
+                    </span>
 
-                                <button class="btn btn-primary btn-sm">
-                                    Ver
-                                </button>
+                </div>
 
-                                <button class="btn btn-success btn-sm">
-                                    Actualizar
-                                </button>
+            </div>
 
-                            </td>
+            <div class="card-body">
 
-                        </tr>
+                <div
+                    id="cargandoEnvios"
+                    class="text-center py-4 d-none">
 
-                    </tbody>
+                    <div
+                        class="spinner-border text-primary"
+                        role="status">
+                    </div>
 
-                </table>
+                    <p class="mt-2 mb-0">
+                        Cargando envíos...
+                    </p>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-hover align-middle tabla-envios">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Envío</th>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Paquetería</th>
+                                <th>Guía</th>
+                                <th>Fecha de envío</th>
+                                <th>Fecha de entrega</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-envios">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DETALLE -->
+
+    <div
+        class="modal fade"
+        id="modalDetalleEnvio"
+        tabindex="-1"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-xl">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+
+                    <h5
+                        id="tituloDetalleEnvio"
+                        class="modal-title">
+
+                        Detalle del envío
+
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row g-3 mb-4">
+
+                        <!-- CLIENTE -->
+
+                        <div class="col-md-6">
+
+                            <div class="card h-100">
+
+                                <div class="card-header fw-bold">
+                                    Cliente
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p>
+                                        <strong>Nombre:</strong>
+                                        <span id="detalleClienteEnvio"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Correo:</strong>
+                                        <span id="detalleCorreoEnvio"></span>
+                                    </p>
+
+                                    <p class="mb-0">
+                                        <strong>Teléfono:</strong>
+                                        <span id="detalleTelefonoEnvio"></span>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ENVÍO -->
+
+                        <div class="col-md-6">
+
+                            <div class="card h-100">
+
+                                <div class="card-header fw-bold">
+                                    Envío
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p>
+                                        <strong>Pedido:</strong>
+                                        <span id="detallePedidoEnvio"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Estado del pedido:</strong>
+                                        <span id="detalleEstadoPedido"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Estado del envío:</strong>
+                                        <span id="detalleEstadoEnvio"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Paquetería:</strong>
+                                        <span id="detallePaqueteriaEnvio"></span>
+                                    </p>
+
+                                    <p class="mb-0">
+                                        <strong>Guía:</strong>
+                                        <span id="detalleGuiaEnvio"></span>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- DIRECCIÓN -->
+
+                        <div class="col-md-8">
+
+                            <div class="card h-100">
+
+                                <div class="card-header fw-bold">
+                                    Dirección de entrega
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p id="detalleDireccionEnvio"></p>
+
+                                    <p class="mb-0">
+                                        <strong>Referencias:</strong>
+                                        <span id="detalleReferenciasEnvio"></span>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FECHAS -->
+
+                        <div class="col-md-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-header fw-bold">
+                                    Fechas
+                                </div>
+
+                                <div class="card-body">
+
+                                    <p>
+                                        <strong>Pedido:</strong>
+                                        <span id="detalleFechaPedido"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Envío:</strong>
+                                        <span id="detalleFechaEnvio"></span>
+                                    </p>
+
+                                    <p class="mb-0">
+                                        <strong>Entrega:</strong>
+                                        <span id="detalleFechaEntrega"></span>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCTOS -->
+
+                    <h5 class="mb-3">
+                        Productos enviados
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover">
+
+                            <thead class="table-dark">
+
+                                <tr>
+
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio</th>
+                                    <th>Subtotal</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-productos-envio">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                        Cerrar
+
+                    </button>
+
+                </div>
 
             </div>
 
@@ -160,7 +417,14 @@
 
     </div>
 
-</div>
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <script src="../js/envios-admin.js"></script>
 
 </body>
+
 </html>

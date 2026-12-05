@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Total Pedido</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>
+
+Total por Pedido
+
+</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<input
+type="number"
+id="pedido"
+class="form-control mb-3"
+placeholder="ID Pedido">
+
+<button
+class="btn btn-primary"
+onclick="consultarTotal()">
+
+Consultar
+
+</button>
+
+<hr>
+
+<h3 id="resultado">
+
+Total: $0
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../js/total-pedido.js"></script>
+<script src="../js/seguridad-admin.js"></script>
+</body>
+
+</html>

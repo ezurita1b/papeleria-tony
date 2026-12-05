@@ -1,105 +1,283 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Categorías</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Categorías - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container">
+    <nav class="navbar navbar-dark bg-dark">
 
-        <a class="navbar-brand" href="dashboard.html">
-            ⚙️ Administrador
-        </a>
+        <div class="container">
 
-        <a href="dashboard.html" class="btn btn-warning">
-            Dashboard
-        </a>
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
 
-    </div>
-</nav>
+                ⚙️ Administrador
 
-<div class="container my-5">
+            </a>
 
-    <div class="d-flex justify-content-between mb-4">
+            <a
+                href="dashboard.html"
+                class="btn btn-warning">
 
-        <h2>📚 Categorías</h2>
+                Dashboard
 
-        <button class="btn btn-success">
-            Nueva Categoría
-        </button>
+            </a>
 
-    </div>
+        </div>
 
-    <div class="card shadow">
+    </nav>
 
-        <div class="card-body">
+    <main class="container my-5">
 
-            <table class="table table-hover">
+        <div
+            class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
-                <thead class="table-dark">
+            <div>
 
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Descripción</th>
-                        <th>Acciones</th>
-                    </tr>
+                <h2 class="mb-1">
+                    📚 Gestión de categorías
+                </h2>
 
-                </thead>
+                <p class="text-muted mb-0">
 
-                <tbody>
+                    Categorías registradas en PostgreSQL.
 
-                    <tr>
+                </p>
 
-                        <td>1</td>
-                        <td>Cuadernos</td>
-                        <td>Productos para escritura y notas</td>
+            </div>
 
-                        <td>
-                            <button class="btn btn-primary btn-sm">
-                                Editar
-                            </button>
+            <button
+                type="button"
+                id="btnNuevaCategoria"
+                class="btn btn-success">
 
-                            <button class="btn btn-danger btn-sm">
-                                Eliminar
-                            </button>
-                        </td>
+                + Nueva categoría
 
-                    </tr>
+            </button>
 
-                    <tr>
+        </div>
 
-                        <td>2</td>
-                        <td>Arte</td>
-                        <td>Material para dibujo y pintura</td>
+        <div
+            id="mensajeCategorias"
+            class="alert d-none"
+            role="alert">
+        </div>
 
-                        <td>
-                            <button class="btn btn-primary btn-sm">
-                                Editar
-                            </button>
+        <div class="card shadow">
 
-                            <button class="btn btn-danger btn-sm">
-                                Eliminar
-                            </button>
-                        </td>
+            <div class="card-header bg-dark text-white">
 
-                    </tr>
+                <div
+                    class="d-flex justify-content-between align-items-center">
 
-                </tbody>
+                    <span>
+                        Categorías registradas
+                    </span>
 
-            </table>
+                    <span
+                        id="totalCategorias"
+                        class="badge bg-warning text-dark">
+
+                        0 categorías
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div
+                    id="cargandoCategorias"
+                    class="text-center py-4 d-none">
+
+                    <div
+                        class="spinner-border text-primary"
+                        role="status">
+                    </div>
+
+                    <p class="mt-2 mb-0">
+                        Cargando categorías...
+                    </p>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-categorias">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <div
+        class="modal fade"
+        id="modalCategoria"
+        tabindex="-1"
+        aria-hidden="true">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <form id="formCategoria">
+
+                    <div class="modal-header">
+
+                        <h5
+                            id="tituloModalCategoria"
+                            class="modal-title">
+
+                            Nueva categoría
+
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input
+                            type="hidden"
+                            id="idCategoria">
+
+                        <div class="mb-3">
+
+                            <label
+                                for="nombreCategoria"
+                                class="form-label">
+
+                                Nombre
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombreCategoria"
+                                class="form-control"
+                                maxlength="150"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label
+                                for="descripcionCategoria"
+                                class="form-label">
+
+                                Descripción
+
+                            </label>
+
+                            <textarea
+                                id="descripcionCategoria"
+                                class="form-control"
+                                rows="4"
+                                maxlength="255">
+                            </textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                            Cancelar
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="btnGuardarCategoria"
+                            class="btn btn-primary">
+
+                            Guardar categoría
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <script src="../js/categorias-admin.js"></script>
 
 </body>
+
 </html>

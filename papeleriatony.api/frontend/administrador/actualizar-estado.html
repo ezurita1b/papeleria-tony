@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Actualizar estado del pedido - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .contenedor-formulario {
+            max-width: 700px;
+        }
+
+        .flujo-estados {
+            background-color: #f8f9fa;
+            border-left: 5px solid #0d6efd;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+
+    <nav class="navbar navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
+
+                ⚙️ Administrador
+
+            </a>
+
+            <div class="d-flex gap-2">
+
+                <a
+                    href="pedidos.html"
+                    class="btn btn-outline-light">
+
+                    Ver pedidos
+
+                </a>
+
+                <a
+                    href="dashboard.html"
+                    class="btn btn-warning">
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="container my-5 contenedor-formulario">
+
+        <div class="mb-4">
+
+            <h2 class="mb-1">
+                🔄 Actualizar estado del pedido
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Cambia el estado del pedido y actualiza
+                automáticamente su envío.
+
+            </p>
+
+        </div>
+
+        <!-- MENSAJE DE RESULTADO -->
+
+        <div
+            id="mensajeResultado"
+            class="alert d-none"
+            role="alert">
+        </div>
+
+        <!-- FORMULARIO -->
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                Actualización de pedido
+
+            </div>
+
+            <div class="card-body">
+
+                <form id="formActualizarEstado">
+
+                    <div class="mb-3">
+
+                        <label
+                            for="pedido"
+                            class="form-label">
+
+                            ID del pedido
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="pedido"
+                            class="form-control"
+                            min="1"
+                            step="1"
+                            placeholder="Ejemplo: 105"
+                            required>
+
+                        <div class="form-text">
+
+                            Introduce el identificador de un pedido
+                            existente.
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label
+                            for="estado"
+                            class="form-label">
+
+                            Nuevo estado
+
+                        </label>
+
+                        <select
+                            id="estado"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+
+                                Selecciona el nuevo estado
+
+                            </option>
+
+                            <option value="PAGADO">
+
+                                PAGADO
+
+                            </option>
+
+                            <option value="ENVIADO">
+
+                                ENVIADO
+
+                            </option>
+
+                            <option value="ENTREGADO">
+
+                                ENTREGADO
+
+                            </option>
+
+                            <option value="CANCELADO">
+
+                                CANCELADO
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button
+                            type="submit"
+                            id="btnActualizarEstado"
+                            class="btn btn-primary">
+
+                            Actualizar estado
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMACIÓN DEL FLUJO -->
+
+        <div class="card shadow mt-4 flujo-estados">
+
+            <div class="card-body">
+
+                <h5>
+                    Flujo permitido
+                </h5>
+
+                <ul class="mb-0">
+
+                    <li class="mb-2">
+
+                        <strong>
+                            PENDIENTE → PAGADO
+                        </strong>
+
+                    </li>
+
+                    <li class="mb-2">
+
+                        <strong>
+                            PAGADO → ENVIADO
+                        </strong>
+
+                        El envío pasa a
+                        <strong>EN CAMINO</strong>.
+
+                    </li>
+
+                    <li class="mb-2">
+
+                        <strong>
+                            ENVIADO → ENTREGADO
+                        </strong>
+
+                        El envío pasa a
+                        <strong>ENTREGADO</strong>
+                        y registra su fecha de entrega.
+
+                    </li>
+
+                    <li>
+
+                        Un pedido pendiente o pagado también puede
+                        pasar a
+                        <strong>CANCELADO</strong>.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- BOOTSTRAP -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SEGURIDAD DEL ADMINISTRADOR -->
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <!-- ACTUALIZACIÓN DEL ESTADO -->
+
+    <script src="../js/actualizar-estado.js"></script>
+
+</body>
+
+</html>

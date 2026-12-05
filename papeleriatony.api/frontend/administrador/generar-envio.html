@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Generar Envío</title>
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>
+
+Generar Envío
+
+</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<input
+type="number"
+id="pedido"
+class="form-control mb-3"
+placeholder="ID Pedido">
+
+<input
+type="text"
+id="paqueteria"
+class="form-control mb-3"
+placeholder="Paquetería">
+
+<input
+type="text"
+id="guia"
+class="form-control mb-3"
+placeholder="Guía">
+
+<button
+class="btn btn-primary"
+onclick="generarEnvio()">
+
+Generar
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../js/generar-envio.js"></script>
+<script src="../js/seguridad-admin.js"></script>
+</body>
+
+</html>

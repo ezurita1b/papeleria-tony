@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Operaciones de conjuntos
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand fw-bold"
+                href="dashboard.html">
+
+                ⚙️ Operaciones de conjuntos
+
+            </a>
+
+            <a
+                href="dashboard.html"
+                class="btn btn-warning">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <main class="container my-5">
+
+        <div class="mb-4">
+
+            <h2>
+                Operaciones SQL de conjuntos
+            </h2>
+
+            <p class="text-muted">
+
+                Consultas reales ejecutadas en PostgreSQL mediante
+                UNION, INTERSECT y EXCEPT.
+
+            </p>
+
+        </div>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <button
+                    type="button"
+                    id="btnUnion"
+                    class="btn btn-primary w-100">
+
+                    Ejecutar UNION
+
+                </button>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <button
+                    type="button"
+                    id="btnIntersect"
+                    class="btn btn-success w-100">
+
+                    Ejecutar INTERSECT
+
+                </button>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <button
+                    type="button"
+                    id="btnExcept"
+                    class="btn btn-danger w-100">
+
+                    Ejecutar EXCEPT
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            id="descripcionOperacion"
+            class="alert alert-info">
+
+            Selecciona una operación para consultar los datos.
+
+        </div>
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                <div
+                    class="d-flex justify-content-between align-items-center">
+
+                    <span id="tituloResultado">
+
+                        Resultado
+
+                    </span>
+
+                    <span
+                        id="cantidadResultados"
+                        class="badge bg-warning text-dark">
+
+                        0 registros
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Correo</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-operaciones">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div
+                    id="mensajeSinResultados"
+                    class="alert alert-secondary d-none">
+
+                    La consulta no devolvió registros.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/seguridad-admin.js"></script>
+
+    <script src="../js/operaciones-conjuntos.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

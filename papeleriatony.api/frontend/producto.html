@@ -2,136 +2,268 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Producto - Papelería Tony</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Producto - Papelería Tony
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="css/styles.css">
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .contenedor-imagen-detalle {
+            min-height: 420px;
+            background: linear-gradient(
+                135deg,
+                #eef3ff,
+                #dbe7ff
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .imagen-detalle {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            padding: 20px;
+        }
+
+        .imagen-alternativa-detalle {
+            font-size: 8rem;
+        }
+
+    </style>
+
 </head>
 
-    <body>
+<body>
 
     <!-- NAVBAR -->
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-dark bg-primary">
 
         <div class="container">
 
-            <a class="navbar-brand fw-bold" href="index.html">
+            <a
+                class="navbar-brand fw-bold"
+                href="catalogo.html">
+
                 📚 Papelería Tony
+
             </a>
 
-            <ul class="navbar-nav ms-auto">
+            <div class="d-flex gap-2">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="catalogo.html">
-                        Catálogo
-                    </a>
-                </li>
+                <a
+                    href="catalogo.html"
+                    class="btn btn-outline-light">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="carrito.html">
-                        🛒 Carrito
-                    </a>
-                </li>
+                    Volver al catálogo
 
-            </ul>
+                </a>
+
+                <a
+                    href="carrito.html"
+                    class="btn btn-warning">
+
+                    🛒 Carrito
+
+                    <span
+                        id="cantidadCarritoProducto"
+                        class="badge bg-dark">
+
+                        0
+
+                    </span>
+
+                </a>
+
+            </div>
 
         </div>
 
     </nav>
 
+    <!-- CONTENIDO -->
 
-    <!-- PRODUCTO -->
+    <main class="container my-5">
 
-<div class="container my-5">
+        <div
+            id="mensajeProducto"
+            class="alert d-none">
+        </div>
 
-    <div class="row">
+        <div
+            id="cargandoProducto"
+            class="text-center py-5">
 
-        <div class="col-lg-5">
+            <div
+                class="spinner-border text-primary"
+                role="status">
+            </div>
 
-            <img
-                id="imagen"
-                src="https://picsum.photos/600/500"
-                class="img-fluid rounded shadow">
+            <p class="mt-2">
+                Cargando producto...
+            </p>
 
         </div>
 
-        <div class="col-lg-7">
+        <div
+            id="contenidoProducto"
+            class="card shadow d-none">
 
-            <h1
-                id="nombre"
-                class="fw-bold">
-            </h1>
+            <div class="card-body p-4">
 
-            <hr>
+                <div class="row g-5">
 
-            <h2
-                id="precio"
-                class="text-success">
-            </h2>
+                    <div class="col-lg-6">
 
-            <p
-                id="descripcion"
-                class="mt-4">
-            </p>
+                        <div class="contenedor-imagen-detalle">
 
-            <div class="mb-3">
+                            <img
+                                id="imagenProducto"
+                                class="imagen-detalle"
+                                alt="Producto"
+                                onerror="usarImagenAlternativaDetalle(this)">
 
-                <strong>
-                    Stock:
-                </strong>
+                            <div
+                                id="imagenAlternativaProducto"
+                                class="imagen-alternativa-detalle d-none">
 
-                <span
-                    id="stock">
-                </span>
+                                📦
 
-            </div>
+                            </div>
 
-            <div class="row">
+                        </div>
 
-                <div class="col-md-4">
+                    </div>
 
-                    <label
-                        class="form-label">
+                    <div class="col-lg-6">
 
-                        Cantidad
+                        <span
+                            id="categoriaProducto"
+                            class="badge bg-primary mb-3">
+                        </span>
 
-                    </label>
+                        <h1
+                            id="nombreProducto"
+                            class="mb-3">
+                        </h1>
 
-                    <input
-                        id="cantidad"
-                        type="number"
-                        class="form-control"
-                        value="1"
-                        min="1">
+                        <p
+                            id="descripcionProducto"
+                            class="text-muted fs-5">
+                        </p>
+
+                        <hr>
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Proveedor:
+                            </strong>
+
+                            <span id="proveedorProducto"></span>
+
+                        </p>
+
+                        <p class="mb-3">
+
+                            <strong>
+                                Existencias:
+                            </strong>
+
+                            <span id="stockProducto"></span>
+
+                        </p>
+
+                        <h2
+                            id="precioProducto"
+                            class="text-success mb-4">
+                        </h2>
+
+                        <div
+                            id="zonaCompra"
+                            class="row g-3 align-items-end">
+
+                            <div class="col-sm-4">
+
+                                <label
+                                    for="cantidad"
+                                    class="form-label">
+
+                                    Cantidad
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="cantidad"
+                                    class="form-control"
+                                    min="1"
+                                    value="1"
+                                    step="1">
+
+                            </div>
+
+                            <div class="col-sm-8">
+
+                                <button
+                                    type="button"
+                                    id="btnAgregar"
+                                    class="btn btn-success btn-lg w-100">
+
+                                    🛒 Agregar al carrito
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="productoAgotado"
+                            class="alert alert-danger d-none">
+
+                            Este producto no tiene existencias.
+
+                        </div>
+
+                    </div>
 
                 </div>
 
             </div>
 
-            <div class="mt-4">
-
-                <button
-                    id="btnAgregar"
-                    class="btn btn-primary btn-lg">
-
-                    🛒 Agregar al carrito
-
-                </button>
-
-            </div>
-
         </div>
 
-    </div>
+    </main>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="js/producto.js"></script>
+    <script src="js/seguridad-cliente.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/producto.js"></script>
 
 </body>
 
