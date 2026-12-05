@@ -9,7 +9,11 @@ public class Categoria {
     public Categoria() {
     }
 
-    public Categoria(Integer idCategoria, String nombre, String descripcion) {
+    public Categoria(
+            Integer idCategoria,
+            String nombre,
+            String descripcion) {
+
         this.idCategoria = idCategoria;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -19,7 +23,9 @@ public class Categoria {
         return idCategoria;
     }
 
-    public void setIdCategoria(Integer idCategoria) {
+    public void setIdCategoria(
+            Integer idCategoria) {
+
         this.idCategoria = idCategoria;
     }
 
@@ -27,7 +33,9 @@ public class Categoria {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
+    public void setNombre(
+            String nombre) {
+
         this.nombre = nombre;
     }
 
@@ -35,8 +43,9 @@ public class Categoria {
         return descripcion;
     }
 
-    public void setDescripcion(String descripcion) {
+    public void setDescripcion(
+            String descripcion) {
+
         this.descripcion = descripcion;
     }
 }
-

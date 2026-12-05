@@ -12,15 +12,13 @@ public class ActualizarEstadoRepository {
 
     public void actualizar(
             Integer idPedido,
-            String estado){
+            String estado) {
 
         String sql = """
-
             CALL sp_actualizar_estado_pedido(
                 ?,
                 ?
             )
-
         """;
 
         jdbcTemplate.update(
@@ -28,7 +26,5 @@ public class ActualizarEstadoRepository {
                 idPedido,
                 estado
         );
-
     }
-
 }

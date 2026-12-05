@@ -1,6 +1,4 @@
-
-
-    package com.papeleriatony.papeleriatony.api.model;
+package com.papeleriatony.papeleriatony.api.model;
 
 public class Proveedor {
 
@@ -62,5 +60,3 @@ public class Proveedor {
         this.direccion = direccion;
     }
 }
-
-

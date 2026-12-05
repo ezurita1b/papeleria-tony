@@ -9,13 +9,19 @@ public class Usuario {
     private String apellidoMaterno;
     private String correo;
     private String password;
+    private String telefono;
     private Boolean estado;
+
+    public Usuario() {
+    }
 
     public Integer getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Integer idUsuario) {
+    public void setIdUsuario(
+            Integer idUsuario) {
+
         this.idUsuario = idUsuario;
     }
 
@@ -23,7 +29,9 @@ public class Usuario {
         return idRol;
     }
 
-    public void setIdRol(Integer idRol) {
+    public void setIdRol(
+            Integer idRol) {
+
         this.idRol = idRol;
     }
 
@@ -31,7 +39,9 @@ public class Usuario {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
+    public void setNombre(
+            String nombre) {
+
         this.nombre = nombre;
     }
 
@@ -39,23 +49,31 @@ public class Usuario {
         return apellidoPaterno;
     }
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
+    public void setApellidoPaterno(
+            String apellidoPaterno) {
+
+        this.apellidoPaterno =
+                apellidoPaterno;
     }
 
     public String getApellidoMaterno() {
         return apellidoMaterno;
     }
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
+    public void setApellidoMaterno(
+            String apellidoMaterno) {
+
+        this.apellidoMaterno =
+                apellidoMaterno;
     }
 
     public String getCorreo() {
         return correo;
     }
 
-    public void setCorreo(String correo) {
+    public void setCorreo(
+            String correo) {
+
         this.correo = correo;
     }
 
@@ -63,16 +81,29 @@ public class Usuario {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(
+            String password) {
+
         this.password = password;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(
+            String telefono) {
+
+        this.telefono = telefono;
     }
 
     public Boolean getEstado() {
         return estado;
     }
 
-    public void setEstado(Boolean estado) {
+    public void setEstado(
+            Boolean estado) {
+
         this.estado = estado;
     }
-
 }
